@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="litian · FiveM 精选商店，只上架一款真正值得的商品：Susano。">
+  <meta name="theme-color" content="#F2F2EF">
+  <title>litian · FiveM 商店</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('litian.theme.v1');
+      if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-bag" viewBox="0 0 24 24">
+      <path d="M6.2 2.8 3.6 6.2v13.4a2 2 0 0 0 2 2h12.8a2 2 0 0 0 2-2V6.2l-2.6-3.4H6.2Z"/>
+      <path d="M3.8 6.4h16.4M15.8 10.2a3.8 3.8 0 0 1-7.6 0"/>
+    </symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24">
+      <path d="M5 3.5h14a1 1 0 0 1 1 1V21l-3-2-2.5 2-2.5-2-2.5 2-2.5-2-3 2V4.5a1 1 0 0 1 1-1Z"/>
+      <path d="M8.5 8h7M8.5 12h7M8.5 16h3.5"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M2.5 4.5h5.7A4.3 4.3 0 0 1 12.5 8.8V21a3.5 3.5 0 0 0-3.5-3.5H2.5v-13Z"/>
+      <path d="M21.5 4.5h-5.7A4.3 4.3 0 0 0 11.5 8.8V21a3.5 3.5 0 0 1 3.5-3.5h6.5v-13Z"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.8 13.2A8.8 8.8 0 1 1 10.8 3.2a7 7 0 0 0 10 10Z"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path d="M12 2.8c.7 3.1 2.6 4.8 4.2 6.7 1.4 1.6 2.3 3.4 2.3 5.5a6.5 6.5 0 1 1-13 0c0-1.3.4-2.5 1.2-3.6.3 1.8 1.4 3 2.8 3.4-.2-4 1.1-7.9 2.5-12Z"/>
+      <path d="M12 21.2a3.4 3.4 0 0 0 3.4-3.4c0-1.6-.8-2.8-2.1-4.1-.8 1.5-1.8 2.1-2.8 2.7-.9.6-1.7 1.4-1.7 2.6a3.2 3.2 0 0 0 3.2 2.2Z"/>
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24">
+      <path d="M13.2 2.4 4.1 13.5h6.2l-.8 8.1 9.4-11.7h-6.4l.7-7.5Z"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 21.5s8-3.8 8-9.7V5.2L12 2.4 4 5.2v6.6c0 5.9 8 9.7 8 9.7Z"/>
+      <path d="m8.7 11.8 2.2 2.2 4.5-4.6"/>
+    </symbol>
+    <symbol id="i-message" viewBox="0 0 24 24">
+      <path d="M20.5 14.8a2.2 2.2 0 0 1-2.2 2.2H8.3L4 20.5V5.5a2.2 2.2 0 0 1 2.2-2.2h12.1a2.2 2.2 0 0 1 2.2 2.2v9.3Z"/>
+      <path d="M8.5 8.5h7M8.5 12.3h4.5"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M4.5 12h15M13.5 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24">
+      <path d="M19.5 12h-15M10.5 6l-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M3.5 6.5h17M9 6.5V4.2a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2.3M18.5 6.5l-.9 13.1a2 2 0 0 1-2 1.9H8.4a2 2 0 0 1-2-1.9L5.5 6.5M10 11v5.5M14 11v5.5"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5.5M12 7.5h.01"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.8"/>
+      <path d="m16 16 4.8 4.8"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/>
+      <path d="M8 10.5V7.2a4 4 0 0 1 8 0v3.3"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M20 6.5 9.2 17.3l-5.2-5.2"/>
+    </symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24">
+      <path d="M4 14.2v-2.4a8 8 0 0 1 16 0v2.4"/>
+      <rect x="2.5" y="13" width="4.5" height="7.2" rx="2.25"/>
+      <rect x="17" y="13" width="4.5" height="7.2" rx="2.25"/>
+      <path d="M19.25 20.2a2.8 2.8 0 0 1-2.8 2.3h-2.7"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#products">跳到商品</a>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="litian 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <rect width="48" height="48" rx="15" fill="currentColor"/>
+            <path d="M16 12v24h15.5" fill="none" stroke="var(--brand-glyph)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32.8" cy="15.4" r="4.5" fill="#FF6A2B"/>
+          </svg>
+        </span>
+        <span class="brand-word">litian<span class="brand-dot">.</span></span>
+        <span class="brand-tag">FIVEM STORE</span>
+      </a>
+
+      <nav class="top-nav" aria-label="主导航">
+        <a class="nav-item is-active" href="#top" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+          <span>商店</span>
+        </a>
+        <button class="nav-item" type="button" data-open="orders">
+          <svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg>
+          <span>订单查询</span>
+        </button>
+        <button class="nav-item" type="button" data-open="guide">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+          <span>使用指南</span>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换到深色模式" title="切换到深色模式">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="cart-pill" id="cart-open" type="button" aria-label="打开购物车，当前 0 件商品" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+          <span class="cart-pill-label">购物车</span>
+          <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="store-layout">
+      <!-- Category sidebar -->
+      <aside class="category-panel surface" aria-labelledby="category-title">
+        <div class="panel-heading">
+          <span class="eyebrow">CATEGORIES</span>
+          <div class="panel-title-row">
+            <h1 id="category-title">选择分类</h1>
+            <span class="panel-total" aria-hidden="true">01</span>
+          </div>
+        </div>
+
+        <div class="category-group">
+          <div class="group-label">
+            <span>全部分类</span>
+            <span aria-hidden="true">1</span>
+          </div>
+          <button class="category-card is-active" type="button" data-category-card aria-current="true">
+            <span class="category-icon" aria-hidden="true">
+              <svg class="icon icon-filled" aria-hidden="true"><use href="#i-flame"/></svg>
+            </span>
+            <span class="category-copy">
+              <span class="category-name">FiveM</span>
+              <span class="category-desc">角色扮演 · 精选辅助</span>
+            </span>
+            <span class="category-count" aria-label="1 款商品">1</span>
+          </button>
+        </div>
+
+        <div class="side-divider" aria-hidden="true"></div>
+
+        <div class="perks" aria-label="购物说明">
+          <div class="perk">
+            <span class="perk-icon perk-icon--accent" aria-hidden="true">
+              <svg class="icon icon-filled"><use href="#i-zap"/></svg>
+            </span>
+            <div class="perk-copy">
+              <strong>扫码支付</strong>
+              <small>使用微信收款码完成付款</small>
+            </div>
+          </div>
+          <div class="perk">
+            <span class="perk-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-shield"/></svg>
+            </span>
+            <div class="perk-copy">
+              <strong>人工核验</strong>
+              <small>凭订单与付款截图领取密钥</small>
+            </div>
+          </div>
+          <div class="perk">
+            <span class="perk-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-message"/></svg>
+            </span>
+            <div class="perk-copy">
+              <strong>使用指引</strong>
+              <small>从选购到上手，一步步说明</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="support-card">
+          <span class="support-kicker">NEED A HAND?</span>
+          <h2>第一次来？<br>从这里开始。</h2>
+          <p>一分钟了解如何选购和使用 Susano。</p>
+          <button class="support-link" type="button" data-open="guide">
+            <span>查看使用指南</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Catalog -->
+      <section class="catalog-panel surface" aria-labelledby="collection-title">
+        <header class="collection-head">
+          <div class="collection-copy">
+            <span class="eyebrow eyebrow--accent"><i class="eyebrow-dot" aria-hidden="true"></i>FIVEM COLLECTION</span>
+            <div class="collection-title-row">
+              <h2 id="collection-title">FiveM 专区</h2>
+              <span class="collection-chip"><i aria-hidden="true"></i>3 种套餐可选</span>
+            </div>
+            <p>少而精。一款 Susano，月卡、季卡、永久卡按需选择。</p>
+          </div>
+          <div class="collection-index" aria-hidden="true">
+            <span>CURATED</span>
+            <strong>01<small>/01</small></strong>
+          </div>
+        </header>
+
+        <div class="product-list" id="products" role="table" aria-label="FiveM 分类商品">
+          <div class="list-head" role="row">
+            <span role="columnheader">商品</span>
+            <span role="columnheader">价格</span>
+            <span role="columnheader">库存</span>
+            <span class="sr-only" role="columnheader">操作</span>
+          </div>
+
+          <article class="product-row" id="product-row" role="row" aria-label="Susano">
+            <div class="product-main" role="cell">
+              <div class="product-art">
+                <img src="assets/susano-icon.jpg" width="76" height="76" alt="Susano 商品图标">
+              </div>
+              <div class="product-info">
+                <h3>Susano <span class="product-alias">须佐</span></h3>
+                <div class="product-meta">
+                  <span class="badge-auto"><i aria-hidden="true"></i>人工发卡</span>
+                  <span class="product-tagline">FiveM 精选辅助</span>
+                </div>
+              </div>
+            </div>
+            <div class="price-cell" role="cell" aria-label="月卡价格 138 元">
+              <span class="price-currency" aria-hidden="true">¥</span><span class="price-major" id="price-major">138</span><span class="price-minor" id="price-minor">.00</span>
+            </div>
+            <div class="stock-cell" role="cell" aria-label="月卡有货">
+              <span class="stock-indicator" aria-hidden="true"></span>
+              <span class="stock-value" id="stock-value">有货</span>
+            </div>
+            <div class="action-cell" role="cell">
+              <button class="btn-buy" id="add-to-cart" type="button" aria-label="将 Susano 月卡加入购物车">
+                <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+                <span id="buy-label">购买</span>
+              </button>
+            </div>
+            <div class="plan-picker-wrap">
+              <span class="plan-picker-label" id="plan-picker-label">选择套餐</span>
+              <div class="plan-picker" id="plan-picker" role="radiogroup" aria-labelledby="plan-picker-label"></div>
+            </div>
+          </article>
+        </div>
+
+        <section class="highlights" aria-label="litian 服务亮点">
+          <article class="spotlight">
+            <div class="spotlight-copy">
+              <span class="spotlight-kicker">THE LITIAN EDIT</span>
+              <h3>只上架一款，<br>所以更认真。</h3>
+              <p>从界面到交付，每一处细节都认真对待。</p>
+            </div>
+            <img class="spotlight-art" src="assets/susano-icon.jpg" alt="" width="168" height="168" aria-hidden="true">
+          </article>
+
+          <div class="highlight-side">
+            <article class="feature-card">
+              <span class="feature-icon feature-icon--accent" aria-hidden="true">
+                <svg class="icon"><use href="#i-shield"/></svg>
+              </span>
+              <div class="feature-copy">
+                <h4>人工核验</h4>
+                <p>凭订单与付款截图联系客服领取密钥。</p>
+              </div>
+            </article>
+            <button class="feature-card feature-card--link" type="button" data-open="guide">
+              <span class="feature-icon" aria-hidden="true">
+                <svg class="icon"><use href="#i-book"/></svg>
+              </span>
+              <span class="feature-copy">
+                <h4>新手友好</h4>
+                <p>从选购到使用，指南一步步带你上手。</p>
+              </span>
+              <span class="feature-arrow" aria-hidden="true">
+                <svg class="icon"><use href="#i-arrow-up-right"/></svg>
+              </span>
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 litian · FiveM Store</span>
+      <span class="footer-note">少而精，只做好一款。</span>
+      <div class="footer-links">
+        <button type="button" data-open="orders">订单查询</button>
+        <button type="button" data-open="guide">使用指南</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating help -->
+  <button class="floating-help" type="button" data-open="guide" aria-label="打开使用指南" title="使用指南">
+    <svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg>
+    <span class="floating-dot" aria-hidden="true"></span>
+  </button>
+
+  <!-- Backdrop -->
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" tabindex="-1" inert>
+    <!-- Cart view -->
+    <div class="drawer-view" id="cart-view">
+      <header class="drawer-head">
+        <div>
+          <span class="eyebrow">YOUR BAG</span>
+          <h2 class="drawer-title" id="cart-title">购物车 <span class="drawer-count" id="drawer-count">0</span></h2>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="关闭购物车">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </header>
+
+      <div class="drawer-body">
+        <div class="cart-empty" id="cart-empty">
+          <div class="empty-art" aria-hidden="true">
+            <span class="empty-orbit"></span>
+            <svg class="icon"><use href="#i-bag"/></svg>
+            <i class="empty-spark empty-spark--one"></i>
+            <i class="empty-spark empty-spark--two"></i>
+          </div>
+          <h3>购物车还是空的</h3>
+          <p>好物不用多，一件就够了。<br>去看看 Susano 吧。</p>
+          <button class="btn-dark" type="button" data-close>
+            <span>去逛逛</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+        </div>
+
+        <div class="cart-filled" id="cart-filled" hidden>
+          <div class="cart-items" id="cart-items"></div>
+
+          <div class="cart-note">
+            <span class="cart-note-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-headset"/></svg>
+            </span>
+            <div>
+              <strong>付款后领取密钥</strong>
+              <small>凭订单号联系客服 QQ <span data-contact>2690495197</span> 领取。</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="drawer-foot" id="cart-footer" hidden>
+        <div class="summary-line">
+          <span>商品小计</span>
+          <strong id="cart-subtotal">¥138.00</strong>
+        </div>
+        <button class="btn-checkout" id="checkout-btn" type="button">
+          <span>去结算</span>
+          <span class="checkout-amount" id="cart-checkout-total">¥138.00</span>
+        </button>
+        <button class="continue-link" type="button" data-close>继续逛逛</button>
+      </footer>
+    </div>
+
+    <!-- Checkout view -->
+    <div class="drawer-view" id="checkout-view" hidden>
+      <header class="drawer-head drawer-head--checkout">
+        <div class="drawer-heading-group">
+          <button class="back-btn" id="back-to-cart" type="button" aria-label="返回购物车">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+          </button>
+          <div>
+            <span class="eyebrow">CHECKOUT</span>
+            <h2 class="drawer-title" id="checkout-title">确认订单</h2>
+          </div>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="关闭结算">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </header>
+
+      <div class="drawer-body">
+        <div class="checkout-notice" role="note">
+          <svg class="icon notice-icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <div>
+            <strong>微信扫码支付</strong>
+            <p>点击「去支付」后将打开收款页，请使用微信扫一扫向收款码付款。</p>
+          </div>
+        </div>
+
+        <section class="order-card" aria-label="订单商品清单">
+          <div class="order-card-head">
+            <span>商品清单</span>
+            <span id="order-line-count">共 1 件</span>
+          </div>
+          <div class="order-products" id="checkout-items"></div>
+          <div class="order-divider"></div>
+          <dl class="order-summary">
+            <div>
+              <dt>商品小计</dt>
+              <dd id="checkout-subtotal">¥138.00</dd>
+            </div>
+            <div>
+              <dt>领取方式</dt>
+              <dd>联系客服领取</dd>
+            </div>
+            <div class="order-total-row">
+              <dt>应付金额</dt>
+              <dd id="checkout-total">¥138.00</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="checkout-flow" aria-hidden="true">
+          <span class="is-current">核对商品</span>
+          <i></i>
+          <span>微信支付</span>
+          <i></i>
+          <span>领取密钥</span>
+        </div>
+      </div>
+
+      <footer class="drawer-foot">
+        <button class="btn-checkout" id="go-pay" type="button">
+          <span>去支付</span>
+          <span class="checkout-amount" id="pay-total">¥138.00</span>
+        </button>
+        <p class="payment-hint">
+          <svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg>
+          付款后请联系客服 QQ <span data-contact>2690495197</span> 领取密钥
+        </p>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- Order lookup modal -->
+  <div class="modal-layer" id="orders-layer" aria-hidden="true" inert>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="orders-title" tabindex="-1">
+      <div class="modal-top">
+        <span class="eyebrow">ORDER LOOKUP</span>
+        <button class="close-btn" type="button" data-close aria-label="关闭订单查询">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <h2 class="modal-title" id="orders-title">订单查询</h2>
+      <p class="modal-lead">订单由人工核验。输入订单号或邮箱，获取查询与领取指引。</p>
+
+      <form class="order-form" id="order-form" novalidate>
+        <label for="order-input">订单号或邮箱</label>
+        <div class="input-shell" id="input-shell">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="order-input" name="order" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="120" placeholder="例如 LT-20261224-0001 或 name@example.com" aria-describedby="order-error">
+        </div>
+        <p class="form-error" id="order-error" role="alert" hidden></p>
+        <button class="btn-dark btn-block" type="submit">
+          <span>查询订单</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+      </form>
+
+      <div class="order-result" id="order-result" role="status" hidden>
+        <span class="order-result-icon" aria-hidden="true">
+          <svg class="icon"><use href="#i-info"/></svg>
+        </span>
+        <div>
+          <strong>请通过客服查询订单</strong>
+          <p>订单状态由人工核验。请添加客服 QQ <span data-contact>2690495197</span> 并发送订单号，我们会为你确认付款与发卡进度。</p>
+        </div>
+      </div>
+
+      <p class="modal-footnote">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+        请妥善保管订单信息，不要转发给他人。
+      </p>
+    </section>
+  </div>
+
+  <!-- Guide modal -->
+  <div class="modal-layer" id="guide-layer" aria-hidden="true" inert>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-title" tabindex="-1">
+      <div class="modal-top">
+        <span class="eyebrow">QUICK START</span>
+        <button class="close-btn" type="button" data-close aria-label="关闭使用指南">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <h2 class="modal-title" id="guide-title">使用指南</h2>
+      <p class="modal-lead">从挑选到使用 Susano，只需要三步。</p>
+
+      <ol class="guide-list">
+        <li>
+          <span class="guide-num" aria-hidden="true">01</span>
+          <div>
+            <h3>确认商品</h3>
+            <p>进入 FiveM 专区，查看 Susano 的月卡、季卡、永久卡三种套餐及对应价格。</p>
+          </div>
+        </li>
+        <li>
+          <span class="guide-num" aria-hidden="true">02</span>
+          <div>
+            <h3>加入购物车</h3>
+            <p>先选择适合自己的套餐，再点击「购买」。不同套餐可以分别加入购物车并调整数量。</p>
+          </div>
+        </li>
+        <li>
+          <span class="guide-num" aria-hidden="true">03</span>
+          <div>
+            <h3>扫码支付并领取密钥</h3>
+            <p>核对小计后点击「去结算」与「去支付」，使用微信扫码完成付款。随后点击「我已完成付款」，并联系客服领取密钥。</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="guide-note">
+        <svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg>
+        <p><strong>领取密钥：</strong>付款完成后，请添加客服 QQ <span data-contact>2690495197</span>，发送订单号与付款截图。人工核验后会将密钥发给你。</p>
+      </div>
+
+      <button class="btn-dark btn-block guide-done" type="button" data-close>
+        <span>开始逛逛</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </button>
+    </section>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span class="toast-text" id="toast-text"></span>
+    <button class="toast-close" id="toast-close" type="button" aria-label="关闭提示">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+</body>
+</html>

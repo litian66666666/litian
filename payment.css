@@ -1,0 +1,1207 @@
+/* ==========================================================================
+   litian · WeChat QR payment page
+   Loaded after styles.css and shares its design tokens and base components.
+   ========================================================================== */
+:root {
+  --wechat: #07c160;
+  --wechat-strong: #087b42;
+  --wechat-soft: rgba(7, 193, 96, 0.1);
+  --wechat-border: rgba(7, 193, 96, 0.22);
+  --wechat-shadow: rgba(7, 193, 96, 0.17);
+}
+
+[data-theme="dark"] {
+  --wechat-strong: #72e5a4;
+  --wechat-soft: rgba(7, 193, 96, 0.14);
+  --wechat-border: rgba(7, 193, 96, 0.24);
+  --wechat-shadow: rgba(0, 0, 0, 0.36);
+}
+
+.pay-page {
+  padding-bottom: 22px;
+}
+
+.pay-shell {
+  max-width: 1180px;
+  min-height: calc(100vh - 38px);
+}
+
+.pay-topbar {
+  height: 72px;
+}
+
+.pay-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+}
+
+.pay-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 17px 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(23, 24, 20, 0.035);
+  transition: transform 0.25s var(--ease-out), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.pay-back .icon {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.pay-back:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+  transform: translateY(-1px);
+}
+
+.pay-back:hover .icon {
+  transform: translateX(-2px);
+}
+
+.pay-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+/* ---------- Two-column payment layout ---------- */
+.pay-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(410px, 480px);
+  grid-template-areas:
+    "intro qr"
+    "order qr"
+    "steps qr";
+  align-items: start;
+  column-gap: clamp(32px, 4.2vw, 66px);
+  width: 100%;
+}
+
+.pay-intro {
+  grid-area: intro;
+  padding-top: 6px;
+  animation: riseIn 0.65s 0.04s var(--ease-out) both;
+}
+
+.pay-title {
+  margin-top: 14px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(44px, 4.2vw, 58px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.pay-title-dot {
+  color: var(--accent);
+}
+
+.pay-lead {
+  max-width: 520px;
+  margin-top: 16px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* ---------- Order summary ---------- */
+.pay-order {
+  grid-area: order;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 26px;
+  padding: 24px 26px;
+  border-radius: 27px;
+  animation: riseIn 0.75s 0.1s var(--ease-out) both;
+}
+
+.pay-order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pay-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.pay-status i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+.pay-status.is-reported {
+  border-color: color-mix(in srgb, var(--success) 24%, transparent);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.pay-status.is-reported i {
+  animation: none;
+}
+
+.pay-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.pay-product-art {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 19px;
+  background: #040404;
+  box-shadow: 0 12px 24px rgba(14, 14, 16, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.pay-product-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.pay-product-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.pay-product-copy h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.pay-product-copy h3 span {
+  color: var(--ink-faint);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.pay-product-copy p {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.pay-unit {
+  flex-shrink: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-num);
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.pay-order-divider {
+  height: 1px;
+  margin: 20px 0 16px;
+  background: linear-gradient(90deg, var(--line), var(--line) 72%, transparent);
+}
+
+.pay-items {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.pay-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pay-item-plan {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.pay-item-unit {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-family: var(--font-num);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.pay-item-total {
+  flex-shrink: 0;
+  min-width: 78px;
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pay-items + .pay-meta-row {
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.pay-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--ink-faint);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.pay-meta-row strong {
+  color: var(--ink-soft);
+  font-family: var(--font-num);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.pay-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.pay-total-row span {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pay-total-row strong {
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 36px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+/* ---------- Steps ---------- */
+.pay-steps {
+  grid-area: steps;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 26px;
+  padding: 0;
+  list-style: none;
+  animation: riseIn 0.75s 0.16s var(--ease-out) both;
+}
+
+.pay-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.pay-step-num {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-family: var(--font-num);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.pay-steps strong {
+  display: block;
+  margin-top: 1px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.45;
+}
+
+.pay-steps p {
+  max-width: 480px;
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+/* ---------- QR card ---------- */
+.pay-qr-card {
+  position: relative;
+  grid-area: qr;
+  align-self: center;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 28px 34px 26px;
+  overflow: hidden;
+  border-radius: 31px;
+  background:
+    radial-gradient(420px 230px at 100% 0%, var(--wechat-soft), transparent 72%),
+    var(--surface);
+  animation: riseIn 0.8s 0.09s var(--ease-out) both;
+}
+
+.pay-qr-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.pay-qr-head h2 {
+  margin-top: 7px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.pay-channel {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  height: 29px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--wechat-border);
+  border-radius: 999px;
+  background: var(--wechat-soft);
+  color: var(--wechat-strong);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pay-channel i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--wechat);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wechat) 16%, transparent);
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+.pay-qr-frame {
+  position: relative;
+  width: min(100%, 332px);
+  margin-top: 19px;
+  overflow: hidden;
+  border: 1px solid var(--wechat-border);
+  border-radius: 26px;
+  background: #07c160;
+  box-shadow: 0 22px 42px var(--wechat-shadow), 0 4px 12px rgba(23, 24, 20, 0.06);
+}
+
+.pay-qr-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pay-amount-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 17px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pay-amount-line strong {
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 23px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.pay-confirm-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 56px;
+  margin-top: 16px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  line-height: 1;
+  box-shadow: var(--shadow-button);
+  transition: transform 0.25s var(--ease-out), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pay-confirm-btn .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.pay-confirm-btn:hover {
+  background: var(--accent);
+  color: #1b0e07;
+  box-shadow: 0 12px 24px rgba(255, 106, 43, 0.28);
+  transform: translateY(-2px);
+}
+
+.pay-confirm-btn:hover .icon {
+  transform: translateX(3px);
+}
+
+.pay-confirm-btn:active {
+  transform: translateY(0) scale(0.988);
+}
+
+.pay-confirm-btn.is-reported {
+  background: var(--success);
+  color: var(--surface);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--success) 22%, transparent);
+}
+
+.pay-confirm-btn.is-reported:hover {
+  background: var(--success);
+  color: var(--surface);
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--success) 28%, transparent);
+  transform: translateY(-1px);
+}
+
+.pay-confirm-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--ink-faint);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.pay-confirm-hint .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Empty state ---------- */
+.pay-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: 52px 34px 54px;
+  text-align: center;
+  animation: riseIn 0.7s var(--ease-out) both;
+}
+
+.pay-empty .empty-art {
+  margin-bottom: 25px;
+}
+
+.pay-empty h1 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+
+.pay-empty p {
+  max-width: 410px;
+  margin-top: 11px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.pay-empty .btn-dark {
+  margin-top: 24px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer.pay-footer {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding: 18px 8px 0;
+}
+
+.pay-footer-note {
+  color: var(--ink-faint);
+}
+
+/* ---------- Post-payment claim prompt ---------- */
+.claim-modal {
+  width: min(540px, 100%);
+  padding: 27px 30px 28px;
+  background:
+    radial-gradient(370px 230px at 100% 0%, var(--accent-soft), transparent 72%),
+    var(--surface);
+}
+
+.claim-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-top: 2px;
+  border: 1px solid var(--accent-border);
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.claim-icon > .icon {
+  width: 29px;
+  height: 29px;
+}
+
+.claim-icon-badge {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--success);
+  color: var(--surface);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+.claim-icon-badge .icon {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.5;
+}
+
+.claim-title {
+  margin-top: 18px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.5;
+}
+
+.claim-qq-inline {
+  color: var(--accent-strong);
+  font-family: var(--font-num);
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.claim-lead {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.claim-contact-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 15px 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  background: var(--surface-muted);
+}
+
+.claim-contact-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.claim-qq-badge {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--surface);
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.claim-contact-main small {
+  display: block;
+  color: var(--ink-faint);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.claim-contact-main strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 6px;
+  height: 38px;
+  margin-left: auto;
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease-out), background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.copy-btn .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.copy-btn:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+  transform: translateY(-1px);
+}
+
+.copy-btn.is-copied,
+.copy-btn.is-copied:hover {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--success);
+  transform: none;
+}
+
+.claim-order-info {
+  display: grid;
+  grid-template-columns: 1.28fr 1fr 0.82fr;
+  gap: 10px;
+  margin-top: 17px;
+  padding: 0 3px;
+}
+
+.claim-order-info > div {
+  min-width: 0;
+}
+
+.claim-order-info span {
+  display: block;
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  line-height: 1.4;
+}
+
+.claim-order-info strong {
+  display: block;
+  margin-top: 5px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.claim-order-info > div:first-child strong,
+.claim-order-info > div:last-child strong {
+  font-family: var(--font-num);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.claim-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.claim-tip .icon {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--ink-faint);
+}
+
+.claim-done {
+  height: 52px;
+  margin-top: 20px;
+}
+
+.pay-page .toast {
+  bottom: 24px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1040px) {
+  .pay-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(388px, 440px);
+    column-gap: 34px;
+  }
+
+  .pay-qr-card {
+    padding: 26px 28px 25px;
+  }
+
+  .pay-order {
+    padding: 23px 22px;
+  }
+
+  .pay-total-row strong {
+    font-size: 33px;
+  }
+}
+
+@media (max-width: 900px) {
+  .pay-main {
+    justify-content: flex-start;
+  }
+
+  .pay-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "intro"
+      "qr"
+      "order"
+      "steps";
+    max-width: 590px;
+    margin: 0 auto;
+  }
+
+  .pay-intro {
+    padding-top: 6px;
+    text-align: center;
+  }
+
+  .pay-intro .eyebrow {
+    justify-content: center;
+  }
+
+  .pay-lead {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .pay-qr-card {
+    align-self: auto;
+    justify-self: auto;
+    max-width: 490px;
+    margin: 22px auto 0;
+    padding: 26px 32px 25px;
+  }
+
+  .pay-order {
+    margin: 22px auto 0;
+  }
+
+  .pay-steps {
+    margin: 23px auto 0;
+    padding: 0 4px;
+  }
+}
+
+@media (max-width: 620px) {
+  .pay-topbar {
+    height: 66px;
+  }
+
+  .pay-main {
+    margin-top: 14px;
+  }
+
+  .pay-title {
+    margin-top: 11px;
+    font-size: 40px;
+  }
+
+  .pay-lead {
+    margin-top: 12px;
+    padding: 0 4px;
+    font-size: 13.5px;
+    line-height: 1.78;
+  }
+
+  .pay-qr-card {
+    margin-top: 19px;
+    padding: 23px 22px 22px;
+    border-radius: 28px;
+  }
+
+  .pay-qr-frame {
+    width: min(100%, 300px);
+    margin-top: 17px;
+    border-radius: 24px;
+  }
+
+  .pay-qr-head h2 {
+    font-size: 21px;
+  }
+
+  .pay-confirm-btn {
+    height: 54px;
+    margin-top: 15px;
+  }
+
+  .pay-order {
+    margin-top: 18px;
+    padding: 22px 20px;
+    border-radius: 25px;
+  }
+
+  .pay-steps {
+    margin-top: 21px;
+    padding: 0 3px;
+    gap: 16px;
+  }
+
+  .pay-empty {
+    padding: 42px 23px 46px;
+  }
+
+  .pay-empty h1 {
+    font-size: 25px;
+  }
+
+  .site-footer.pay-footer {
+    padding: 16px 6px 0;
+  }
+
+  .claim-modal {
+    padding: 23px 21px 22px;
+  }
+
+  .claim-title {
+    margin-top: 17px;
+    font-size: 27px;
+    line-height: 1.5;
+  }
+
+  .claim-lead {
+    font-size: 12.5px;
+  }
+
+  .claim-contact-card {
+    margin-top: 18px;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pay-topbar {
+    height: 62px;
+  }
+
+  .pay-top-actions {
+    gap: 8px;
+  }
+
+  .pay-back {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+  }
+
+  .pay-back span {
+    display: none;
+  }
+
+  .pay-intro .eyebrow {
+    font-size: 9.5px;
+    letter-spacing: 0.15em;
+  }
+
+  .pay-title {
+    font-size: 38px;
+  }
+
+  .pay-qr-card {
+    margin-top: 17px;
+    padding: 21px 18px 20px;
+    border-radius: 27px;
+  }
+
+  .pay-qr-head {
+    padding: 0 2px;
+  }
+
+  .pay-qr-frame {
+    width: min(100%, 286px);
+    border-radius: 23px;
+  }
+
+  .pay-channel {
+    height: 27px;
+    padding-right: 10px;
+    font-size: 11px;
+  }
+
+  .pay-amount-line {
+    margin-top: 15px;
+  }
+
+  .pay-confirm-hint {
+    font-size: 11px;
+  }
+
+  .pay-order {
+    margin-top: 16px;
+    padding: 21px 19px 20px;
+  }
+
+  .pay-product {
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .pay-product-art {
+    width: 58px;
+    height: 58px;
+    border-radius: 17px;
+  }
+
+  .pay-product-copy h3 {
+    font-size: 21px;
+  }
+
+  .pay-unit {
+    display: none;
+  }
+
+  .pay-total-row strong {
+    font-size: 34px;
+  }
+
+  .pay-steps {
+    padding: 0 4px;
+  }
+
+  .pay-steps li {
+    gap: 12px;
+  }
+
+  .pay-step-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+  }
+
+  .pay-steps p {
+    font-size: 12px;
+  }
+
+  .pay-footer-note {
+    font-size: 10.5px;
+    text-align: right;
+  }
+
+  .claim-modal {
+    padding: 22px 20px 21px;
+  }
+
+  .claim-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+  }
+
+  .claim-title {
+    margin-top: 16px;
+    font-size: 26px;
+  }
+
+  .claim-lead {
+    font-size: 12.5px;
+  }
+
+  .claim-contact-card {
+    flex-wrap: wrap;
+    gap: 11px;
+    padding: 13px 14px;
+  }
+
+  .claim-qq-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+  }
+
+  .claim-contact-main strong {
+    font-size: 22px;
+  }
+
+  .claim-order-info {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 10px;
+    margin-top: 15px;
+  }
+
+  .claim-order-info strong {
+    font-size: 12px;
+  }
+
+  .claim-tip {
+    margin-top: 16px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pay-qr-frame {
+    width: min(100%, 268px);
+  }
+
+  .pay-qr-card {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .claim-title {
+    font-size: 24px;
+  }
+
+  .claim-order-info {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}

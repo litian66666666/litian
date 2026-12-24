@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="litian · 使用微信扫码支付 Susano 订单，付款后联系客服领取密钥。">
+  <meta name="theme-color" content="#F2F2EF">
+  <title>扫码支付 · litian</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('litian.theme.v1');
+      if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="payment.css">
+  <script src="config.js"></script>
+  <script src="pay.js" defer></script>
+</head>
+<body class="pay-page" id="top">
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24">
+      <path d="M19.5 12h-15M10.5 6l-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M4.5 12h15M13.5 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.8 13.2A8.8 8.8 0 1 1 10.8 3.2a7 7 0 0 0 10 10Z"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M20 6.5 9.2 17.3l-5.2-5.2"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 21.5s8-3.8 8-9.7V5.2L12 2.4 4 5.2v6.6c0 5.9 8 9.7 8 9.7Z"/>
+      <path d="m8.7 11.8 2.2 2.2 4.5-4.6"/>
+    </symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24">
+      <path d="M4 14.2v-2.4a8 8 0 0 1 16 0v2.4"/>
+      <rect x="2.5" y="13" width="4.5" height="7.2" rx="2.25"/>
+      <rect x="17" y="13" width="4.5" height="7.2" rx="2.25"/>
+      <path d="M19.25 20.2a2.8 2.8 0 0 1-2.8 2.3h-2.7"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5.5M12 7.5h.01"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="11" height="11" rx="2.5"/>
+      <path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24">
+      <path d="M6.2 2.8 3.6 6.2v13.4a2 2 0 0 0 2 2h12.8a2 2 0 0 0 2-2V6.2l-2.6-3.4H6.2Z"/>
+      <path d="M3.8 6.4h16.4M15.8 10.2a3.8 3.8 0 0 1-7.6 0"/>
+    </symbol>
+  </svg>
+
+  <div class="page-shell pay-shell">
+    <header class="topbar pay-topbar">
+      <a class="brand" href="index.html#top" aria-label="litian 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <rect width="48" height="48" rx="15" fill="currentColor"/>
+            <path d="M16 12v24h15.5" fill="none" stroke="var(--brand-glyph)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32.8" cy="15.4" r="4.5" fill="#FF6A2B"/>
+          </svg>
+        </span>
+        <span class="brand-word">litian<span class="brand-dot">.</span></span>
+        <span class="brand-tag">WECHAT PAY</span>
+      </a>
+
+      <div class="pay-top-actions">
+        <a class="pay-back" href="index.html#top">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+          <span>返回商店</span>
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换到深色模式" title="切换到深色模式">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="pay-main">
+      <div class="pay-layout" id="pay-layout" hidden>
+        <header class="pay-intro">
+          <span class="eyebrow eyebrow--accent"><i class="eyebrow-dot" aria-hidden="true"></i>WECHAT PAY · 微信支付</span>
+          <h1 class="pay-title">扫码支付<span class="pay-title-dot">.</span></h1>
+          <p class="pay-lead">使用微信扫描收款码完成付款。付款完成后，按页面提示联系客服，领取你的 Susano 密钥。</p>
+        </header>
+
+        <section class="pay-qr-card surface" aria-labelledby="qr-title">
+          <div class="pay-qr-head">
+            <div>
+              <span class="eyebrow">SCAN TO PAY</span>
+              <h2 id="qr-title">微信收款码</h2>
+            </div>
+            <span class="pay-channel"><i aria-hidden="true"></i>微信支付</span>
+          </div>
+
+          <div class="pay-qr-frame">
+            <img id="payment-qr" src="assets/payment-wechat.jpg" width="828" height="1124" alt="微信支付收款码">
+          </div>
+
+          <p class="pay-amount-line"><span>应付金额</span><strong id="qr-amount">¥138.00</strong></p>
+
+          <button class="pay-confirm-btn" id="paid-button" type="button">
+            <span id="paid-label">我已完成付款</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+          <p class="pay-confirm-hint" id="paid-hint">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <span id="paid-hint-text">付款完成后点击，下一步会提示领取密钥</span>
+          </p>
+        </section>
+
+        <section class="pay-order surface" aria-labelledby="order-title">
+          <div class="pay-order-head">
+            <span class="eyebrow" id="order-title">ORDER SUMMARY</span>
+            <span class="pay-status" id="pay-status" aria-live="polite"><i aria-hidden="true"></i><span id="pay-status-text">待支付</span></span>
+          </div>
+
+          <div class="pay-product">
+            <div class="pay-product-art">
+              <img src="assets/susano-icon.jpg" width="64" height="64" alt="Susano 商品图标">
+            </div>
+            <div class="pay-product-copy">
+              <h3>Susano <span>须佐</span></h3>
+              <p>FiveM · 共 <span id="pay-total-qty">1</span> 件</p>
+            </div>
+          </div>
+
+          <div class="pay-order-divider" aria-hidden="true"></div>
+
+          <div class="pay-items" id="pay-items" aria-label="已选套餐"></div>
+
+          <div class="pay-meta-row">
+            <span>订单编号</span>
+            <strong id="order-id">—</strong>
+          </div>
+          <div class="pay-total-row">
+            <span>应付金额</span>
+            <strong id="pay-total">¥138.00</strong>
+          </div>
+        </section>
+
+        <ol class="pay-steps" aria-label="支付与领取步骤">
+          <li>
+            <span class="pay-step-num" aria-hidden="true">01</span>
+            <div>
+              <strong>微信扫码付款</strong>
+              <p>打开微信「扫一扫」，扫描收款码并向商家完成付款。</p>
+            </div>
+          </li>
+          <li>
+            <span class="pay-step-num" aria-hidden="true">02</span>
+            <div>
+              <strong>标记已完成付款</strong>
+              <p>付款完成后点击「我已完成付款」，页面会弹出下一步领取提示。</p>
+            </div>
+          </li>
+          <li>
+            <span class="pay-step-num" aria-hidden="true">03</span>
+            <div>
+              <strong>联系客服领取密钥</strong>
+              <p>添加客服 QQ <span data-contact>2690495197</span>，发送订单号与付款截图，人工核验后发放密钥。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <section class="pay-empty surface" id="pay-empty" aria-labelledby="empty-title" hidden>
+        <div class="empty-art" aria-hidden="true">
+          <span class="empty-orbit"></span>
+          <svg class="icon"><use href="#i-bag"/></svg>
+          <i class="empty-spark empty-spark--one"></i>
+          <i class="empty-spark empty-spark--two"></i>
+        </div>
+        <h1 id="empty-title">还没有待支付的订单</h1>
+        <p>请先返回商店选购 Susano。在购物车结算并点击「去支付」后，会自动打开专属收款码页面。</p>
+        <a class="btn-dark" href="index.html#top">
+          <span>返回商店</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer pay-footer">
+      <span>© 2026 litian · FiveM Store</span>
+      <span class="pay-footer-note">微信扫码支付 · 人工核验发放</span>
+    </footer>
+  </div>
+
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <!-- Post-payment prompt -->
+  <div class="modal-layer claim-layer" id="claim-layer" aria-hidden="true" inert>
+    <section class="modal claim-modal" role="dialog" aria-modal="true" aria-labelledby="claim-title" tabindex="-1">
+      <div class="modal-top">
+        <span class="eyebrow">PAYMENT · NEXT STEP</span>
+        <button class="close-btn" id="claim-close" type="button" aria-label="关闭领取提示">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="claim-icon" aria-hidden="true">
+        <svg class="icon"><use href="#i-headset"/></svg>
+        <span class="claim-icon-badge"><svg class="icon"><use href="#i-check"/></svg></span>
+      </div>
+
+      <h2 class="claim-title" id="claim-title">请联系qq<span class="claim-qq-inline" id="claim-title-contact">2690495197</span>拿到你的密钥</h2>
+      <p class="claim-lead">付款完成后，请添加客服 QQ 并发送订单信息。核验收款后发放密钥。</p>
+
+      <div class="claim-contact-card">
+        <div class="claim-contact-main">
+          <span class="claim-qq-badge" aria-hidden="true">QQ</span>
+          <div>
+            <small>客服 QQ</small>
+            <strong id="claim-contact">2690495197</strong>
+          </div>
+        </div>
+        <button class="copy-btn" id="copy-qq" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+          <span id="copy-label">复制 QQ 号</span>
+        </button>
+      </div>
+
+      <div class="claim-order-info" aria-label="领取时请提供以下信息">
+        <div>
+          <span>订单编号</span>
+          <strong id="claim-order-id">—</strong>
+        </div>
+        <div>
+          <span>已购商品</span>
+          <strong id="claim-product">Susano · 月卡 × 1</strong>
+        </div>
+        <div>
+          <span>付款金额</span>
+          <strong id="claim-total">¥138.00</strong>
+        </div>
+      </div>
+
+      <p class="claim-tip">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>添加好友请备注订单号，并发送付款截图；请勿重复付款。</span>
+      </p>
+
+      <button class="btn-dark btn-block claim-done" id="claim-done" type="button">
+        <span>我已知晓</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+      </button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span class="toast-text" id="toast-text"></span>
+    <button class="toast-close" id="toast-close" type="button" aria-label="关闭提示">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+</body>
+</html>
